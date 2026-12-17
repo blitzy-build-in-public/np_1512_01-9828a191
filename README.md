@@ -17,7 +17,7 @@ This installs `express` `^5.0.0`, the only dependency in `package.json`. The ins
 
     node server.js
 
-The service listens on port 3000 on all interfaces and prints nothing when it starts, so a silent return to the prompt is a successful start. `npm start` runs the same command through npm's default start script.
+The service listens on port 3000 on all interfaces and prints nothing when it starts. It then keeps running in the foreground for as long as it serves, holding the terminal and port 3000, so the prompt does not come back while the service is up: a process that stays running and prints nothing is a successful start. Either start it in the background with `node server.js &`, or leave this terminal to it and run the `curl` checks below in a second terminal. `npm start` runs the same command through npm's default start script.
 
 ## API
 

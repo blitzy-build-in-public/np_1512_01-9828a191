@@ -14,12 +14,12 @@ Node.js 18 or newer, the floor the `express` dependency declares, plus npm to in
 
 ## Steps
 
-Run these from the repository root, in order.
+Steps 1 and 2 prepare the machine; the commands in the remaining steps run from the repository root, in order. The clone needs `git` and the route check needs `curl`, so have both installed before step 2.
 
 - Install Node.js 18 or newer and npm on the machine.
-- Clone the repository.
+- Clone the repository with `git`.
 - Run `npm install`. It installs `express` `^5.0.0`, the only dependency, and writes a `package-lock.json` that the repository does not track.
-- Run `node server.js`. The process binds port 3000 on all interfaces and prints nothing, so returning silently to the prompt is a successful start.
+- Run `node server.js`. The process binds port 3000 on all interfaces and prints nothing, then keeps running in the foreground for as long as it serves: it holds the terminal and port 3000, so the prompt does not come back while the service is up. A process that stays running and prints nothing is a successful start. Either start it in the background with `node server.js &`, or leave this terminal to it and run the next step in a second terminal.
 - Confirm both routes answer as expected. `curl -s -o /dev/null -w '%{http_code} %{content_type} %{size_download}\n' http://127.0.0.1:3000/` prints `200 text/plain 14`; the same command against `http://127.0.0.1:3000/good-evening` prints `200 text/plain 13`.
 - Stop the process to release the port. There is no shutdown handler, so a request in flight is cut rather than drained.
 
