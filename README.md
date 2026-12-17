@@ -33,7 +33,7 @@ Check them with `curl`:
     curl http://127.0.0.1:3000/
     curl http://127.0.0.1:3000/good-evening
 
-Any other path returns Express's default 404, as does a `POST` to either route.
+Any other path returns Express's default 404, and so does a `POST` to either route. Matching ignores case and a trailing slash, so `/Good-Evening/` still reaches the handler, and a `HEAD` request is answered the same way, without a body.
 
 ## Configuration
 
